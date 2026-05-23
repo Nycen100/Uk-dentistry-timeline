@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Dentistry — A History of Biomedical & Policy Advances 1900–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --paper: #f7f4ef;
+    --paper2: #ede9e2;
+    --muted: #8a847a;
+    --bio: #1a6b4a;
+    --bio-bg: #e8f5ee;
+    --policy: #1a4d8a;
+    --policy-bg: #e6eef8;
+    --tech: #6b2d8a;
+    --tech-bg: #f0e8f8;
+    --public: #8a4a1a;
+    --public-bg: #f8ede6;
+    --accent: #c8392b;
+    --line: #d4cec6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3.5rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.04) 39px, rgba(255,255,255,.04) 40px);
+  }
+  .masthead-eyebrow {
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(247,244,239,.5);
+    margin-bottom: .75rem;
+    position: relative;
+  }
+  .masthead h1 {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto .75rem;
+  }
+  .masthead h1 em {
+    font-style: italic;
+    color: #e0c98a;
+  }
+  .masthead-sub {
+    font-size: 15px;
+    color: rgba(247,244,239,.6);
+    font-weight: 300;
+    position: relative;
+  }
+  .masthead-rule {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin: 1.25rem auto 0;
+    position: relative;
+  }
+
+  /* ── FILTER BAR ── */
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: .75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .filter-label {
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
+    flex-shrink: 0;
+  }
+  .pill {
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: transparent;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .pill:hover { border-color: var(--ink); color: var(--ink); }
+  .pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .pill.active.bio    { background: var(--bio); border-color: var(--bio); color: #fff; }
+  .pill.active.policy { background: var(--policy); border-color: var(--policy); color: #fff; }
+  .pill.active.tech   { background: var(--tech); border-color: var(--tech); color: #fff; }
+  .pill.active.public { background: var(--public); border-color: var(--public); color: #fff; }
+  .count-chip {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* ── TIMELINE BODY ── */
+  .tl-body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+
+  .era-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 2.5rem 0 1.25rem;
+  }
+  .era-heading:first-child { margin-top: 0; }
+  .era-heading span {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .era-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .tl-track { position: relative; }
+  .tl-track::before {
+    content: '';
+    position: absolute;
+    left: 42px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .entry {
+    display: flex;
+    gap: 0;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    animation: fadeUp .35s ease both;
+  }
+  .entry.hidden { display: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .yr-col {
+    width: 42px;
+    flex-shrink: 0;
+    padding-top: 14px;
+    text-align: right;
+    padding-right: 0;
+    position: relative;
+  }
+  .yr-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+
+  .dot-col {
+    width: 36px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 17px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    background: var(--paper);
+  }
+  .dot.bio    { border-color: var(--bio);    background: var(--bio-bg); }
+  .dot.policy { border-color: var(--policy); background: var(--policy-bg); }
+  .dot.tech   { border-color: var(--tech);   background: var(--tech-bg); }
+  .dot.public { border-color: var(--public); background: var(--public-bg); }
+
+  .card-col { flex: 1; padding-left: 12px; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .card:hover {
+    border-color: #bbb;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .card-body {
+    font-size: 13px;
+    color: #5a5650;
+    line-height: 1.65;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 9px;
+    border-radius: 20px;
+    margin-top: 7px;
+    font-weight: 500;
+    letter-spacing: .03em;
+  }
+  .tag.bio    { background: var(--bio-bg);    color: var(--bio); }
+  .tag.policy { background: var(--policy-bg); color: var(--policy); }
+  .tag.tech   { background: var(--tech-bg);   color: var(--tech); }
+  .tag.public { background: var(--public-bg); color: var(--public); }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 1rem 1.5rem;
+    background: var(--paper2);
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-item { display: flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; border: 2px solid; }
+  .leg-dot.bio    { border-color: var(--bio);    background: var(--bio-bg); }
+  .leg-dot.policy { border-color: var(--policy); background: var(--policy-bg); }
+  .leg-dot.tech   { border-color: var(--tech);   background: var(--tech-bg); }
+  .leg-dot.public { border-color: var(--public); background: var(--public-bg); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    letter-spacing: .04em;
+  }
+
+  @media (max-width: 520px) {
+    .masthead { padding: 2.5rem 1.25rem 2rem; }
+    .tl-track::before { left: 38px; }
+    .yr-col { width: 38px; }
+    .yr-label { font-size: 10px; }
+    .card-body { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <p class="masthead-eyebrow">Illustrated history</p>
+  <h1>UK Dentistry<br><em>1900 – 2026</em></h1>
+  <p class="masthead-sub">Biomedical &amp; Policy Advances Over 126 Years</p>
+  <div class="masthead-rule"></div>
+</header>
+
+<div class="legend">
+  <span class="leg-item"><span class="leg-dot bio"></span>Biomedical</span>
+  <span class="leg-item"><span class="leg-dot policy"></span>Policy &amp; regulation</span>
+  <span class="leg-item"><span class="leg-dot tech"></span>Technology</span>
+  <span class="leg-item"><span class="leg-dot public"></span>Public health</span>
+</div>
+
+<nav class="sticky-bar" aria-label="Filter timeline">
+  <span class="filter-label">Filter</span>
+  <button class="pill active" data-cat="all">All</button>
+  <button class="pill bio"    data-cat="bio">Biomedical</button>
+  <button class="pill policy" data-cat="policy">Policy</button>
+  <button class="pill tech"   data-cat="tech">Technology</button>
+  <button class="pill public" data-cat="public">Public health</button>
+  <span class="count-chip" id="count-chip"></span>
+</nav>
+
+<main class="tl-body" id="tl-body" aria-label="Timeline"></main>
+
+<footer class="footer">Compiled for editorial use · Sources: BDA, NHS England, King's College London, BASCD · 2026</footer>
+
+<script>
+const events = [
+  {year:1900,era:"Early 1900s — Pre-NHS foundations",cat:"bio",title:"Local anaesthesia gains traction",body:"Cocaine-derived local anaesthetics begin replacing general chloroform anaesthesia for extractions, dramatically reducing surgical risk in dental practice."},
+  {year:1901,era:"Early 1900s — Pre-NHS foundations",cat:"policy",title:"Dentists Act 1878 enforced more rigorously",body:"Registration of qualified dentists under the 1878 Act becomes more strictly applied, beginning the professionalisation of UK dentistry and reducing unqualified practice."},
+  {year:1906,era:"Early 1900s — Pre-NHS foundations",cat:"public",title:"School dental inspections introduced",body:"The Education (Provision of Meals) Act and subsequent inspections reveal widespread dental disease in children, prompting early calls for a public dental service."},
+  {year:1907,era:"Early 1900s — Pre-NHS foundations",cat:"public",title:"First school dental clinics open",body:"Local education authorities begin establishing school dental clinics across Britain, marking the earliest systematic delivery of publicly funded dental care."},
+  {year:1910,era:"Early 1900s — Pre-NHS foundations",cat:"tech",title:"Dental X-ray sets enter British practices",body:"Röntgen's 1895 discovery reaches routine UK dental use; intraoral radiography transforms diagnosis of root pathology and hidden caries."},
+  {year:1921,era:"Interwar years",cat:"policy",title:"Dentists Act 1921",body:"A landmark act creates the General Medical Council's dental register and restricts dental practice to registered practitioners, establishing a modern regulatory framework."},
+  {year:1922,era:"Interwar years",cat:"bio",title:"Research into focal infection theory peaks",body:"British dentists debate the focal infection hypothesis — that oral bacteria seed systemic disease. Though later modified, it elevates periodontal care and oral sepsis treatment."},
+  {year:1926,era:"Interwar years",cat:"tech",title:"Acrylic begins replacing vulcanite denture bases",body:"Early polymethylmethacrylate experiments begin; by the late 1930s acrylic becomes the standard denture base material, offering improved fit, aesthetics, and ease of manufacture."},
+  {year:1939,era:"Interwar years",cat:"public",title:"Emergency Dental Service established",body:"On the outbreak of war, the government creates a national Emergency Dental Service to treat civilians and service personnel, prefiguring the NHS dental system."},
+  {year:1942,era:"Interwar years",cat:"bio",title:"Penicillin transforms oro-facial infection management",body:"Fleming's penicillin enters widespread use during WWII; dentists gain a powerful tool against spreading facial cellulitis, Ludwig's angina, and post-extraction sepsis."},
+  {year:1948,era:"NHS era — post-war expansion",cat:"policy",title:"NHS founded — dentistry included",body:"The National Health Service Act 1946 comes into force. For the first time, comprehensive dental treatment becomes available free at the point of use to the entire UK population."},
+  {year:1951,era:"NHS era — post-war expansion",cat:"policy",title:"First dental charges introduced",body:"Pressured by spiralling cost (the NHS spent £43m on dentistry in year one), the Attlee government introduces a shilling charge per prescription and a £1 cap on dental treatment."},
+  {year:1955,era:"NHS era — post-war expansion",cat:"public",title:"Water fluoridation trials — Birmingham & Kilmarnock",body:"The UK's first controlled fluoridation experiment begins. By 1964, results show striking reductions in childhood caries, setting the stage for national policy debates."},
+  {year:1956,era:"NHS era — post-war expansion",cat:"bio",title:"Caries aetiology research — Streptococcus mutans",body:"British microbiologists advance understanding of the acidogenic bacteria responsible for enamel demineralisation, underpinning preventive dentistry for decades."},
+  {year:1960,era:"NHS era — post-war expansion",cat:"tech",title:"High-speed air-turbine handpiece introduced",body:"The air-turbine drill (300,000+ rpm) arrives in UK practices, cutting preparation time dramatically and improving precision in restorative work."},
+  {year:1962,era:"NHS era — post-war expansion",cat:"bio",title:"Fluoride mechanism clarified",body:"Research establishes that fluoride acts via inhibition of bacterial enzymes and direct incorporation into hydroxyapatite crystals, providing a scientific basis for fluoride toothpaste and topical applications."},
+  {year:1966,era:"NHS era — post-war expansion",cat:"policy",title:"Dental Estimates Board expanded",body:"Strengthened administration of NHS dental payments creates tighter cost controls but also drives up treatment volume, with over 30 million courses of treatment completed annually."},
+  {year:1968,era:"1970s–80s — preventive turn",cat:"public",title:"First fluoride toothpastes launched in UK",body:"Commercial fluoride toothpaste reaches the mass market; epidemiological studies over subsequent decades show a sustained fall in caries prevalence among children."},
+  {year:1974,era:"1970s–80s — preventive turn",cat:"policy",title:"NHS reorganisation — community dental service restructured",body:"The 1974 NHS reorganisation places community dental services within area health authorities, creating a separate salaried sector alongside the general dental practitioner system."},
+  {year:1976,era:"1970s–80s — preventive turn",cat:"bio",title:"Osseointegration described by Brånemark",body:"Swedish research on titanium's osseointegration with bone — later confirmed in UK clinical trials — lays the groundwork for modern dental implantology."},
+  {year:1978,era:"1970s–80s — preventive turn",cat:"tech",title:"Composite resin restorations gain acceptance",body:"Adhesive composite materials replace amalgam for anterior teeth; improvements in bonding agents make tooth-coloured restorations viable in high-stress posterior areas."},
+  {year:1979,era:"1970s–80s — preventive turn",cat:"policy",title:"Dentists Act 1979",body:"Consolidates dental regulation and establishes the General Dental Council in its modern form, with clearer powers over fitness-to-practise and dental education standards."},
+  {year:1980,era:"1970s–80s — preventive turn",cat:"public",title:"BASCD national child dental health surveys begin",body:"The British Association for the Study of Community Dentistry launches the decennial national survey of children's dental health, providing population-level epidemiological data."},
+  {year:1982,era:"1970s–80s — preventive turn",cat:"bio",title:"HIV/AIDS prompts revolution in infection control",body:"The identification of HIV prompts a revolution in UK dental infection control: universal precautions, gloves, masks, and sterilisation protocols become mandatory practice."},
+  {year:1985,era:"1970s–80s — preventive turn",cat:"tech",title:"First dental CT imaging in UK",body:"Cone-beam and spiral CT technologies begin entering UK oral surgery and implant planning, enabling three-dimensional visualisation of jaw anatomy."},
+  {year:1989,era:"1990s — evidence-based dentistry",cat:"policy",title:"NHS dental contract reform (item-of-service)",body:"A new contract system rewards dentists per treatment item, inadvertently incentivising more complex interventions and undermining the preventive ethos of NHS dentistry."},
+  {year:1990,era:"1990s — evidence-based dentistry",cat:"bio",title:"Periodontal disease–systemic health links established",body:"UK and international research confirms associations between periodontitis and cardiovascular disease, diabetes, and adverse pregnancy outcomes, elevating gum disease to a systemic health priority."},
+  {year:1994,era:"1990s — evidence-based dentistry",cat:"tech",title:"CAD/CAM dental milling arrives in UK",body:"Computer-aided design and manufacturing systems (notably CEREC) enter UK dental laboratories, allowing same-day ceramic restorations with improved fit and aesthetics."},
+  {year:1998,era:"1990s — evidence-based dentistry",cat:"policy",title:"Devolution creates divergent dental policies",body:"Devolution creates separate dental policy trajectories; Scotland and Wales begin diverging from England on access, charging, and prevention strategies."},
+  {year:1999,era:"1990s — evidence-based dentistry",cat:"public",title:"Oral health strategy for England published",body:"The Department of Health publishes 'Modernising NHS Dentistry', setting targets to reduce dental decay and improve access, particularly in deprived communities."},
+  {year:2000,era:"2000s — NHS reform decade",cat:"bio",title:"Human Genome Project — implications for oral medicine",body:"Genomic research opens new understanding of heritable oral conditions — amelogenesis imperfecta, cleft lip/palate genetics — with implications for screening and personalised treatment."},
+  {year:2003,era:"2000s — NHS reform decade",cat:"tech",title:"Digital dental radiography becomes standard",body:"Digital sensors replace film in most UK practices, reducing radiation dose by up to 70% and enabling instant diagnostic imaging and electronic patient records."},
+  {year:2004,era:"2000s — NHS reform decade",cat:"policy",title:"Dental Access Centres established",body:"NHS walk-in dental access centres open in major cities to address widespread reports of patients unable to register with an NHS dentist."},
+  {year:2006,era:"2000s — NHS reform decade",cat:"policy",title:"New NHS dental contract — Units of Dental Activity",body:"A controversial contract replaces item-of-service fees with 'Units of Dental Activity' (UDAs), aiming to reduce unnecessary treatments. Critics argue it incentivises under-treatment and drives GDPs to go private."},
+  {year:2007,era:"2000s — NHS reform decade",cat:"public",title:"HPV–oral cancer link confirmed; vaccine introduced",body:"Evidence consolidates that HPV-16 drives oropharyngeal cancer. The national HPV vaccination programme begins, with later extension expected to substantially reduce oral cancer rates."},
+  {year:2008,era:"2000s — NHS reform decade",cat:"bio",title:"Dental stem cell research advances in UK",body:"UK research groups, including the Dental Institute at King's College London, demonstrate the potential of dental pulp stem cells for regenerative dentistry and wider systemic therapeutic applications."},
+  {year:2010,era:"2010s — austerity and digital transformation",cat:"policy",title:"Austerity cuts affect NHS dental budgets",body:"Post-financial-crisis austerity reduces NHS dental funding; patient charges rise and access gaps widen, particularly in rural areas and for adult populations."},
+  {year:2011,era:"2010s — austerity and digital transformation",cat:"tech",title:"Cone-beam CT becomes routine in implantology",body:"CBCT scanners become widely available across specialist UK practices, enabling precise implant planning, guided surgery, and improved safety near vital structures."},
+  {year:2012,era:"2010s — austerity and digital transformation",cat:"public",title:"Free dental treatment reinforced for all under-18s",body:"NHS policy reinforces universal free dental treatment for under-18s; campaigns such as 'Start4Life' promote brushing from eruption of first tooth."},
+  {year:2013,era:"2010s — austerity and digital transformation",cat:"bio",title:"Microbiome research transforms understanding of oral disease",body:"Next-generation sequencing reveals the oral microbiome's complexity; UK studies identify dysbiotic microbial shifts preceding caries lesion formation, advancing targeted prevention."},
+  {year:2014,era:"2010s — austerity and digital transformation",cat:"tech",title:"Intraoral scanners enter UK practice",body:"Digital impression-taking via intraoral scanners (iTero, Trios) begins replacing conventional alginate impressions, improving accuracy and integrating with CAD/CAM workflows."},
+  {year:2015,era:"2010s — austerity and digital transformation",cat:"policy",title:"Smile4Life — Scotland's oral health improvement plan",body:"Scotland launches a comprehensive oral health strategy with a strong focus on child health visiting, Childsmile programme expansion, and preventive prescribing of fluoride varnish."},
+  {year:2016,era:"2010s — austerity and digital transformation",cat:"bio",title:"Oral cancer early-detection biomarkers identified",body:"UK studies identify salivary biomarkers and genetic signatures that may enable earlier non-invasive detection of oral squamous cell carcinoma."},
+  {year:2017,era:"2010s — austerity and digital transformation",cat:"tech",title:"3D printing enters dental laboratory work",body:"Additive manufacturing (SLA, DLP resin printing) begins producing surgical guides, temporary restorations, and orthodontic models in UK labs, cutting lead times and cost."},
+  {year:2019,era:"2020s — pandemic and reform",cat:"policy",title:"Long-term plan for NHS dentistry consultation",body:"NHS England publishes proposals for a reformed dental contract to replace the discredited UDA system, with greater emphasis on prevention and capitation-based payments."},
+  {year:2020,era:"2020s — pandemic and reform",cat:"public",title:"COVID-19 — dental services suspended",body:"Aerosol-generating concerns lead to mandatory closure of all NHS and private dental practices in England for two months; a national backlog of over 38 million missed appointments accumulates."},
+  {year:2020,era:"2020s — pandemic and reform",cat:"tech",title:"Teledentistry platforms deployed at scale",body:"Video triage and remote consultation tools are rapidly adopted across NHS services during lockdown, accelerating digital infrastructure development in primary dental care."},
+  {year:2021,era:"2020s — pandemic and reform",cat:"bio",title:"COVID-19 validates salivary diagnostics",body:"UK researchers demonstrate that saliva PCR testing — developed partly through dental research infrastructure — is a viable high-throughput diagnostic medium."},
+  {year:2022,era:"2020s — pandemic and reform",cat:"policy",title:"Delivery plan for recovering NHS dental services",body:"NHS England publishes a dental recovery plan targeting the post-pandemic backlog, including reform of UDA values and flexible commissioning to attract more NHS dentists."},
+  {year:2023,era:"2020s — pandemic and reform",cat:"public",title:"Access crisis declared — record NHS dentist shortfall",body:"Reports confirm that fewer than half of adults in parts of England can access an NHS dentist; dental deserts emerge across rural communities, prompting parliamentary inquiry."},
+  {year:2024,era:"2020s — pandemic and reform",cat:"policy",title:"Dental contract reform pilot — Intermediate Care",body:"NHS England pilots a reformed contract introducing three patient 'bands' based on clinical complexity, with incentive payments for preventive care and expanded therapist roles."},
+  {year:2024,era:"2020s — pandemic and reform",cat:"tech",title:"AI-assisted caries and pathology detection",body:"Regulatory-approved AI diagnostic tools enter UK dental practices, analysing radiographs to flag caries, bone loss, and calculus with clinician-level accuracy."},
+  {year:2025,era:"2020s — pandemic and reform",cat:"bio",title:"Dentine regeneration clinical trials",body:"UK clinical trials test pharmacological approaches to stimulate tertiary dentine formation using Tideglusib (a GSK-3 inhibitor), potentially enabling tooth repair without conventional filling materials."},
+  {year:2025,era:"2020s — pandemic and reform",cat:"policy",title:"Independent dental sector review commissioned",body:"The government commissions a wide-ranging review of NHS dental workforce, training pipelines, and overseas dentist registration pathways to address structural access problems."},
+  {year:2026,era:"2020s — pandemic and reform",cat:"bio",title:"Tooth regeneration drug enters Phase II trials",body:"A novel low-dose antibody treatment targeting USAG-1, developed in part with UK academic collaboration, enters Phase II trials aiming to stimulate regrowth of a third dentition in hypodontia patients."},
+  {year:2026,era:"2020s — pandemic and reform",cat:"policy",title:"New NHS dental contract framework announced",body:"Following pilot results, NHS England outlines a phased transition away from the UDA system towards a capitation-and-quality model, with full roll-out planned over five years."},
+];
+
+const catLabels = {bio:"Biomedical",policy:"Policy & regulation",tech:"Technology",public:"Public health"};
+let active = "all";
+
+function build(filter) {
+  const body = document.getElementById('tl-body');
+  body.innerHTML = '';
+  let lastEra = '', visible = 0;
+  let track = null;
+
+  events.forEach(ev => {
+    if (filter !== 'all' && ev.cat !== filter) return;
+    visible++;
+
+    if (ev.era !== lastEra) {
+      lastEra = ev.era;
+      const eh = document.createElement('div');
+      eh.className = 'era-heading';
+      eh.innerHTML = `<span>${ev.era}</span>`;
+      body.appendChild(eh);
+      track = document.createElement('div');
+      track.className = 'tl-track';
+      body.appendChild(track);
+    }
+
+    const entry = document.createElement('div');
+    entry.className = 'entry';
+    entry.style.animationDelay = (visible * 18) + 'ms';
+
+    entry.innerHTML = `
+      <div class="yr-col"><span class="yr-label">${ev.year}</span></div>
+      <div class="dot-col"><div class="dot ${ev.cat}"></div></div>
+      <div class="card-col">
+        <div class="card">
+          <div class="card-title">${ev.title}</div>
+          <div class="card-body">${ev.body}</div>
+          <span class="tag ${ev.cat}">${catLabels[ev.cat]}</span>
+        </div>
+      </div>`;
+
+    track.appendChild(entry);
+  });
+
+  document.getElementById('count-chip').textContent = visible + ' milestones';
+}
+
+document.querySelectorAll('.pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    active = btn.dataset.cat;
+    build(active);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+
+build('all');
+</script>
+</body>
+</html>
